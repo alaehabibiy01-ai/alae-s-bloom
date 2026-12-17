@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172747">
+<meta name="description" content="Bloom Life personal dashboard.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<title>Bloom Life — Hello, Alae</title>
+<style>
+:root{--navy:#172747;--navy2:#263b60;--butter:#f8e6a0;--pink:#f6c8d5;--cream:#fffaf0;--paper:#fffdf8;--ink:#24314a;--muted:#778197;--line:#ece8df;--green:#dcebdc;--shadow:0 10px 30px rgba(23,39,71,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+.sidebar{background:var(--navy);color:white;padding:28px 18px;display:flex;flex-direction:column;gap:25px}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.7px;padding:0 10px}.brand span{color:var(--butter)}
+.brand small{display:block;font-size:11px;font-weight:500;letter-spacing:1.5px;color:#c4cde0;margin-top:3px}
+.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#dce3f0;text-align:left;padding:12px 13px;border-radius:13px;font-weight:600}.nav button.active,.nav button:hover{background:#ffffff1c;color:white}.nav button .ico{display:inline-block;width:27px}
+.side-note{margin-top:auto;background:#ffffff14;border:1px solid #ffffff20;border-radius:17px;padding:15px;color:#e5eaf4;font-size:12px}
+main{padding:30px clamp(18px,4vw,48px) 55px;max-width:1500px;width:100%;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}.eyebrow{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);font-weight:800}.top h1{margin:4px 0 0;font-size:clamp(26px,4vw,36px);letter-spacing:-1.2px;color:var(--navy)}.date-pill{background:white;border:1px solid var(--line);border-radius:99px;padding:10px 15px;font-size:12px;color:var(--muted)}
+.hero{background:var(--navy);color:white;border-radius:24px;padding:25px 28px;display:flex;justify-content:space-between;align-items:center;gap:18px;box-shadow:var(--shadow);overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:var(--pink);opacity:.18;right:8%;top:-100px}.hero h2{font-size:25px;margin:0 0 5px;letter-spacing:-.6px}.hero p{margin:0;color:#dce3f0;font-size:13px}.hero-mark{background:var(--butter);color:var(--navy);border-radius:17px;padding:15px 17px;font-size:26px;z-index:1}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:27px 0 13px}.section-title h2{margin:0;font-size:17px;color:var(--navy)}.section-title span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:0 4px 16px rgba(23,39,71,.035);min-width:0}.metric{min-height:120px}.metric .label{font-size:12px;color:var(--muted);font-weight:650}.metric .value{font-size:26px;color:var(--navy);font-weight:800;margin:8px 0 2px}.metric .sub{font-size:11px;color:var(--muted)}.metric .emoji{float:right;font-size:21px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.quick .card{min-height:160px}.card h3{margin:0 0 11px;font-size:14px;color:var(--navy)}.muted{color:var(--muted);font-size:12px}
+.progress{height:8px;border-radius:99px;background:#eeeaf0;overflow:hidden;margin:10px 0}.progress i{height:100%;display:block;background:var(--pink);border-radius:99px;width:0%}
+.row{display:flex;gap:8px;align-items:center}.row input[type=number],.row input[type=text],.row input[type=date],.row select,.field input,.field select,.field textarea{min-width:0;width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);outline:none}.btn{border:0;border-radius:11px;background:var(--navy);color:white;padding:10px 13px;font-weight:700;font-size:12px}.btn.yellow{background:var(--butter);color:var(--navy)}.btn.pink{background:var(--pink);color:var(--navy)}.btn.ghost{background:#f1f2f5;color:var(--navy)}
+.habit-list{display:grid;gap:9px}.habit{display:flex;align-items:center;gap:9px;font-size:13px}.habit input{accent-color:var(--navy);width:17px;height:17px}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.field{display:grid;gap:5px;margin:9px 0}.field label{font-size:11px;color:var(--muted);font-weight:700}.list{display:grid;gap:8px}.entry{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:12px}.entry strong{color:var(--navy)}.entry button{border:0;background:transparent;color:#9b6475;font-weight:800}
+.page{display:none}.page.active{display:block}.hidden{display:none!important}
+.table{width:100%;border-collapse:collapse;font-size:12px}.table td,.table th{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-weight:700}
+textarea{resize:vertical;min-height:100px}
+footer{text-align:center;color:#9aa1ae;font-size:11px;padding:30px 0 0}
+.mobilebar{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{display:none}main{padding:22px 15px 90px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick{grid-template-columns:1fr}.two{grid-template-columns:1fr}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--navy);padding:8px 5px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:5}.mobilebar button{background:none;border:0;color:#dce3f0;font-size:10px;display:grid;gap:3px;justify-items:center}.mobilebar button.active{color:var(--butter)}.mobilebar b{font-size:17px}.date-pill{display:none}.hero{padding:21px}.hero h2{font-size:21px}}
+@media(min-width:901px){.mobilebar{display:none}}
+
+/* Pinterest-inspired, but calm and uncluttered */
+:root{--blush:#fae4e9;--butter-soft:#fbf1c9;--sage:#e7eee4;--rose-ink:#916879}
+.brand{font-family:Georgia,serif;font-size:25px;letter-spacing:-1px}.brand span{color:var(--pink)}
+.top h1,.section-title h2,.card h3{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.25px}
+.top h1{font-size:clamp(28px,4vw,38px)}
+.hero{border-radius:26px;background:linear-gradient(112deg,#172747 0%,#263b60 100%);padding:28px 30px}
+.welcome-hero{min-height:205px;align-items:center;background:linear-gradient(112deg,#172747 0%,#263b60 72%,#34466a 100%)}
+.hero h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(29px,4vw,39px);letter-spacing:-.8px}
+.hero-copy{position:relative;z-index:1}.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.hero-tags span{font-size:11px;color:#f8e6a0;background:#ffffff12;border:1px solid #ffffff24;border-radius:99px;padding:6px 10px}
+.hello-heart{color:#f6c8d5}.sparkle{color:#f6c8d5}.hero-stickers{position:relative;width:175px;height:140px;flex:0 0 175px}.sticker{position:absolute;display:grid;place-items:center;box-shadow:0 8px 20px #0b18352a}.sticker-flower{right:24px;top:8px;width:72px;height:72px;border-radius:24px;background:#f8e6a0;color:#172747;font-size:38px;transform:rotate(9deg)}.sticker-star{left:5px;top:5px;color:#f8e6a0;font-size:35px;box-shadow:none}.sticker-bow{right:0;bottom:8px;width:58px;height:48px;border-radius:17px;background:#f6c8d5;color:#172747;font-size:29px;transform:rotate(-8deg)}.sticker-heart{left:26px;bottom:8px;color:#f6c8d5;font-size:35px;box-shadow:none;transform:rotate(-12deg)}
+.card{border-radius:21px;box-shadow:0 5px 18px rgba(23,39,71,.045);transition:transform .18s ease,box-shadow .18s ease}.card:hover{box-shadow:0 9px 24px rgba(23,39,71,.075)}
+.metric{position:relative;overflow:hidden}.metric:after{content:"✧";position:absolute;right:14px;bottom:7px;color:#e8dce0;font-size:20px}.metric .value{font-family:Georgia,serif;font-weight:600}
+.section-title{margin-top:29px}.section-title h2{font-size:19px}.tiny-sparkle{color:#d6a6b6}
+.overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:13px}.overview-card{min-height:154px;display:flex;flex-direction:column;align-items:flex-start}.overview-head{display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px}.overview-head h3{margin:0;font-size:15px}.overview-head>span{color:#9d7184;font-size:18px}.overview-number{font-family:Georgia,serif;color:var(--navy);font-size:23px;font-weight:600;margin:13px 0 2px}.small-number{font-size:18px;line-height:1.25}.overview-card .muted{min-height:32px}.blush-card{background:#fff4f5}.butter-card{background:#fff9e7}.lavender-card{background:#fff4f5}.cream-card{background:#fffdf8}.text-link{border:0;background:transparent;color:var(--navy);font-size:11px;font-weight:800;padding:5px 0;margin-top:auto}.overview-bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}.admin-stats{display:flex;gap:22px;margin:14px 0 8px}.admin-stats div{display:grid;gap:2px}.admin-stats strong{font-family:Georgia,serif;color:var(--navy);font-size:22px}.admin-stats span{font-size:10px;color:var(--muted)}
+.btn{border-radius:13px;box-shadow:0 3px 8px rgba(23,39,71,.08)}.btn.pink{background:#f6c8d5}.btn.yellow{background:#f8e6a0}.date-pill{background:#fffdf8}
+@media(max-width:1100px){.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero-stickers{transform:scale(.8);transform-origin:right center;margin-left:-25px}.welcome-hero{padding:22px 20px}.overview-bottom-grid{grid-template-columns:1fr}.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-card{min-height:145px}}
+@media(max-width:520px){.hero-stickers{width:90px;flex-basis:90px;transform:scale(.62);margin-left:-42px}.hero h2{font-size:28px}.hero-tags span{font-size:10px}.overview-grid{gap:9px}.overview-card{padding:13px;min-height:150px}.overview-number{font-size:20px}.small-number{font-size:16px}.admin-stats{gap:14px}.section-title h2{font-size:17px}}
+
+
+.quran-reminder{margin:16px 0 4px;padding:19px 22px;border:1px solid #eee5d9;border-radius:20px;background:linear-gradient(110deg,#fff9e9 0%,#fff5f6 100%);text-align:center;box-shadow:0 5px 18px rgba(23,39,71,.035)}
+.quran-reminder .arabic{font-family:"Noto Naskh Arabic","Amiri","Geeza Pro",serif;font-size:clamp(23px,3vw,31px);line-height:1.9;color:var(--navy);direction:rtl;margin:0 0 3px}
+.quran-reminder .reference{font-size:10px;letter-spacing:1.1px;color:#9a7880;text-transform:uppercase;font-weight:750}
+.quran-reminder .ornament{color:#c99ba8;font-size:13px;margin:0 0 5px}
+.quran-journal{margin:0 0 16px;padding:16px 18px;border-radius:17px;background:#fff9e9;border:1px solid #f0e7d3;text-align:center}
+.quran-journal .arabic{font-family:"Noto Naskh Arabic","Amiri","Geeza Pro",serif;direction:rtl;color:var(--navy);font-size:24px;line-height:1.8;margin:0}
+.quran-journal .reference{font-size:10px;color:#9a7880;letter-spacing:.8px;margin-top:3px}
+
+
+.ayah-card{margin:13px 0 5px;padding:17px 20px;border:1px solid #eee5d9;border-radius:19px;background:#fffdf8;text-align:center;box-shadow:0 5px 18px rgba(23,39,71,.03)}
+.ayah-top{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#a17d8a;font-size:9px;letter-spacing:.9px;font-weight:800}
+.ayah-change{font-weight:500;letter-spacing:0;text-transform:none;color:#b19a9c}
+.ayah-card .arabic{font-family:"Noto Naskh Arabic","Amiri","Geeza Pro",serif;font-size:clamp(23px,3vw,29px);line-height:1.9;color:var(--navy);direction:rtl;margin:10px 0 3px}
+.ayah-translation{font-family:Georgia,serif;font-size:14px;line-height:1.55;color:#5c5b62;margin:5px auto;max-width:650px}
+.ayah-reference{font-size:10px;color:#9a7880;letter-spacing:.6px;margin-top:7px}
+@media(max-width:520px){.ayah-card{padding:15px}.ayah-top{font-size:8px}.ayah-translation{font-size:13px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">bloom<span>.</span><small>YOUR LIFE, IN ONE PLACE</small></div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="home"><span class="ico">⌂</span>Overview</button>
+    <button data-page="habits"><span class="ico">✿</span>Daily habits</button>
+    <button data-page="finance"><span class="ico">＄</span>Money</button>
+    <button data-page="meals"><span class="ico">♡</span>Meal planning</button>
+    <button data-page="wishlist"><span class="ico">☆</span>Wishlist</button>
+    <button data-page="learning"><span class="ico">✎</span>Knowledge hub</button>
+    <button data-page="journal"><span class="ico">☼</span>Journal</button>
+  </nav>
+  <div class="side-note">A gentle reminder: you don't have to do everything today. Just take the next small step. ✨</div>
+</aside>
+<main>
+  <div class="top"><div><div class="eyebrow">PERSONAL LIFE DASHBOARD</div><h1 id="pageTitle">Your overview</h1></div><div class="date-pill" id="today"></div></div>
+  <section class="page active" id="home">
+    <div class="hero welcome-hero"><div class="hero-copy"><div class="eyebrow" style="color:#f8e6a0">YOUR LITTLE CORNER OF THE WORLD <span class="sparkle">✦</span></div><h2>Hello, Alae <span class="hello-heart">♡</span></h2><p>Your space to grow, create, and build the life you dream of.</p><div class="hero-tags"><span>✿ one day at a time</span><span>♡ little steps count</span></div></div><div class="hero-stickers"><span class="sticker sticker-flower">✿</span><span class="sticker sticker-star">✧</span><span class="sticker sticker-bow">୨୧</span><span class="sticker sticker-heart">♡</span></div></div>
+    <div class="quran-reminder" aria-label="Quran verse from Surah Ar-Rahman">
+      <div class="ornament">✧ &nbsp; A gentle reminder of gratitude &nbsp; ✧</div>
+      <p class="arabic" lang="ar" dir="rtl">فبأي آلاء ربكما تكذبان</p>
+      <div class="reference">Surah Ar-Rahman · 55:13</div>
+    </div>
+    <div class="ayah-card" aria-live="polite" aria-label="A Quran verse that changes when you open Bloom Life">
+      <div class="ayah-top"><span>✧ &nbsp; AYAH TO REFLECT ON</span><span class="ayah-change">A fresh reminder each visit</span></div>
+      <p class="arabic" id="rotatingAyah" lang="ar" dir="rtl"></p>
+      <p class="ayah-translation" id="rotatingMeaning"></p>
+      <div class="ayah-reference" id="rotatingReference"></div>
+    </div>
+    <div class="section-title"><h2>Your life at a glance <span class="tiny-sparkle">✧</span></h2><span>All your little worlds, together</span></div>
+    <div class="grid">
+      <div class="card metric"><span class="emoji">💧</span><div class="label">Water today</div><div class="value" id="homeWater">0 / 8</div><div class="sub">glasses</div></div>
+      <div class="card metric"><span class="emoji">👟</span><div class="label">Steps</div><div class="value" id="homeSteps">0</div><div class="sub">steps today</div></div>
+      <div class="card metric"><span class="emoji">🏃</span><div class="label">Movement</div><div class="value" id="homeMove">0</div><div class="sub">workouts / walks logged</div></div>
+      <div class="card metric"><span class="emoji">💰</span><div class="label">This month's spending</div><div class="value" id="homeSpend">0 MAD</div><div class="sub">expenses you entered</div></div>
+    </div>
+    <div class="overview-grid">
+      <div class="card overview-card blush-card"><div class="overview-head"><h3>♡ Money corner</h3><span>✧</span></div><div class="overview-number" id="overviewBudget">No budget yet</div><p class="muted" id="overviewMoneyNote">Add a monthly budget to see your spending.</p><div class="progress"><i id="overviewBudgetProgress"></i></div><button class="text-link" onclick="showPage('finance')">Open finances ↗</button></div>
+      <div class="card overview-card butter-card"><div class="overview-head"><h3>☼ Today's meals</h3><span>✿</span></div><div class="overview-number small-number" id="overviewMeals">Nothing planned yet</div><p class="muted" id="overviewMealNote">A little planning goes a long way.</p><button class="text-link" onclick="showPage('meals')">Open meal planner ↗</button></div>
+      <div class="card overview-card lavender-card"><div class="overview-head"><h3>☆ Wishlist</h3><span>♡</span></div><div class="overview-number" id="overviewWishlist">0 saved things</div><p class="muted" id="overviewWishNote">Keep your lovely finds in one place.</p><button class="text-link" onclick="showPage('wishlist')">Visit wishlist ↗</button></div>
+      <div class="card overview-card cream-card"><div class="overview-head"><h3>✎ Learning & goals</h3><span>✧</span></div><div class="overview-number small-number" id="overviewLearning">Your next little step</div><p class="muted" id="overviewLearningNote">Keep moving toward future you.</p><button class="text-link" onclick="showPage('learning')">Open goals ↗</button></div>
+    </div>
+    <div class="overview-bottom-grid">
+      <div class="card overview-card"><div class="overview-head"><h3>☁️ A note to yourself</h3><span>♡</span></div><p class="overview-number small-number" id="overviewJournal">Your journal is waiting for you.</p><p class="muted" id="overviewJournalNote">Save a thought or a little win from today.</p><button class="text-link" onclick="showPage('journal')">Write in journal ↗</button></div>
+      <div class="card overview-card"><div class="overview-head"><h3>✿ Little life admin</h3><span>୨୧</span></div><div class="admin-stats"><div><strong id="overviewSubs">0</strong><span>subscriptions</span></div><div><strong id="overviewGroceries">0</strong><span>grocery items</span></div><div><strong id="overviewTasks">0</strong><span>learning tasks</span></div></div><p class="muted">A quick peek at the things you're keeping track of.</p></div>
+    </div>
+    <div class="section-title"><h2>Today's little wins</h2><span id="habitCount">0 completed</span></div>
+    <div class="card"><div class="habit-list" id="homeHabits"></div><div class="progress"><i id="homeProgress"></i></div><div class="muted">Your daily checklist is saved on this device.</div></div>
+    <div class="section-title"><h2>Quick actions</h2><span>Keep it simple</span></div>
+    <div class="quick">
+      <div class="card"><h3>💧 Drink some water</h3><div class="row"><button class="btn pink" onclick="addWater()">+ 1 glass</button><span class="muted" id="waterLabel">0 glasses today</span></div></div>
+      <div class="card"><h3>👟 Log your steps</h3><div class="row"><input id="stepsInput" type="number" min="0" placeholder="Today's steps"><button class="btn yellow" onclick="saveSteps()">Save</button></div></div>
+      <div class="card"><h3>🏃 Log movement</h3><div class="row"><select id="moveType"><option>Walk</option><option>Workout</option></select><button class="btn" onclick="addMove()">Add</button></div><div class="muted" id="moveLabel" style="margin-top:8px">No activity logged yet</div></div>
+    </div>
+  </section>
+
+  <section class="page" id="habits">
+    <div class="hero"><div><div class="eyebrow" style="color:#f8e6a0">DAILY CARE</div><h2>Small habits, steady progress.</h2><p>Track water, movement, sleep and the routines that support you.</p></div><div class="hero-mark">♡</div></div>
+    <div class="section-title"><h2>Daily habits</h2><span>Resets each day</span></div>
+    <div class="two">
+      <div class="card"><h3>Today's checklist</h3><div class="habit-list" id="habitList"></div><div class="progress"><i id="habitProgress"></i></div><div class="muted" id="habitSummary"></div></div>
+      <div class="card"><h3>💧 Water tracker</h3><div class="value" style="font-size:32px;color:var(--navy)" id="waterBig">0 / 8</div><div class="muted">glasses today · gentle goal</div><div class="progress"><i id="waterProgress"></i></div><div class="row"><button class="btn pink" onclick="addWater()">+ Add glass</button><button class="btn ghost" onclick="resetWater()">Reset</button></div><div class="field"><label>Change daily glass goal</label><input type="number" min="1" max="30" id="waterGoal" value="8" onchange="setWaterGoal()"></div></div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div class="card"><h3>👟 Steps</h3><div class="field"><label>Today's steps</label><input type="number" id="stepsPage" placeholder="e.g. 6500" onchange="saveStepsFromPage()"></div><div class="muted">Steps are entered manually in this version.</div></div>
+      <div class="card"><h3>🌙 Sleep</h3><div class="field"><label>Hours slept</label><input type="number" min="0" max="24" step=".5" id="sleepInput" placeholder="e.g. 7.5" onchange="saveSleep()"></div><div class="muted" id="sleepLabel">No sleep logged today.</div></div>
+    </div>
+  </section>
+
+  <section class="page" id="finance">
+    <div class="hero"><div><div class="eyebrow" style="color:#f8e6a0">MONEY MATTERS</div><h2>Know where your money goes.</h2><p>Record income and expenses in MAD, USD or EUR.</p></div><div class="hero-mark">＄</div></div>
+    <div class="section-title"><h2>Add a transaction</h2><span>Income or expense</span></div>
+    <div class="card">
+      <div class="row">
+        <div class="field" style="flex:1"><label>Type</label><select id="txType"><option>Expense</option><option>Income</option><option>Debt</option><option>Saving</option></select></div>
+        <div class="field" style="flex:1"><label>Amount</label><input type="number" id="txAmount" min="0" step=".01" placeholder="0.00"></div>
+        <div class="field" style="flex:1"><label>Currency</label><select id="txCurrency"><option>MAD</option><option>USD</option><option>EUR</option></select></div>
+      </div>
+      <div class="row"><div class="field" style="flex:2"><label>What was it for?</label><input id="txNote" placeholder="e.g. groceries, salary, transport"></div><div class="field" style="flex:1"><label>Date</label><input type="date" id="txDate"></div></div>
+      <button class="btn" onclick="addTransaction()">+ Save transaction</button>
+    </div>
+    <div class="section-title"><h2>Transactions</h2><span>Recent entries</span></div>
+    <div class="card"><div id="txList" class="list"></div></div>
+    <div class="section-title"><h2>Budgets & subscriptions</h2></div>
+    <div class="two">
+      <div class="card"><h3>Monthly budget</h3><div class="field"><label>Budget amount (MAD)</label><input type="number" id="budgetInput" placeholder="e.g. 3000" onchange="saveBudget()"></div><div class="muted" id="budgetLabel">Set a monthly budget to see your progress.</div><div class="progress"><i id="budgetProgress"></i></div></div>
+      <div class="card"><h3>Subscriptions</h3><div class="row"><input id="subInput" placeholder="Subscription name"><button class="btn yellow" onclick="addSubscription()">Add</button></div><div class="list" id="subList" style="margin-top:10px"></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="meals">
+    <div class="hero"><div><div class="eyebrow" style="color:#f8e6a0">FOOD & HOME</div><h2>A plan that makes life easier.</h2><p>Plan meals ahead and keep your grocery list together.</p></div><div class="hero-mark">♡</div></div>
+    <div class="section-title"><h2>Meal plan</h2><span>Plan your week</span></div>
+    <div class="card"><div class="field"><label>Day</label><select id="mealDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div><div class="row"><div class="field" style="flex:1"><label>Meal</label><select id="mealType"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></div><div class="field" style="flex:2"><label>What are you planning?</label><input id="mealName" placeholder="e.g. chicken and rice"></div></div><button class="btn" onclick="addMeal()">Add to plan</button><div class="list" id="mealList" style="margin-top:13px"></div></div>
+    <div class="section-title"><h2>Grocery list</h2></div>
+    <div class="card"><div class="row"><input id="groceryInput" placeholder="Add an item"><button class="btn yellow" onclick="addGrocery()">Add</button></div><div class="list" id="groceryList" style="margin-top:12px"></div></div>
+  </section>
+
+  <section class="page" id="wishlist">
+    <div class="hero"><div><div class="eyebrow" style="color:#f8e6a0">SOMEDAY SOON</div><h2>Your thoughtful wishlist.</h2><p>Save what you want, compare prices and plan your purchases.</p></div><div class="hero-mark">☆</div></div>
+    <div class="section-title"><h2>Add something you love</h2></div>
+    <div class="card"><div class="row"><div class="field" style="flex:2"><label>Item</label><input id="wishName" placeholder="e.g. headphones"></div><div class="field" style="flex:1"><label>Price</label><input id="wishPrice" type="number" placeholder="0"></div><div class="field" style="flex:1"><label>Currency</label><select id="wishCurrency"><option>MAD</option><option>USD</option><option>EUR</option></select></div></div><div class="row"><div class="field" style="flex:2"><label>Product link</label><input id="wishLink" placeholder="https://..."></div><div class="field" style="flex:1"><label>Priority</label><select id="wishPriority"><option>High</option><option>Medium</option><option>Low</option></select></div></div><div class="field"><label>Photo (optional)</label><input type="file" id="wishPhoto" accept="image/*"></div><button class="btn" onclick="addWish()">Save to wishlist</button><div class="list" id="wishList" style="margin-top:13px"></div></div>
+  </section>
+
+  <section class="page" id="learning">
+    <div class="hero"><div><div class="eyebrow" style="color:#f8e6a0">FUTURE YOU</div><h2>Keep your curiosity growing.</h2><p>One place for learning, career exploration and business ideas.</p></div><div class="hero-mark">✎</div></div>
+    <div class="section-title"><h2>Your focus areas</h2><span>Add your own next steps</span></div>
+    <div class="grid">
+      <div class="card"><h3>🇩🇪 German</h3><p class="muted">A1 assessment → A2 → B1 target: September 2027.</p><a href="https://learngerman.dw.com/" target="_blank" rel="noopener">DW Learn German ↗</a></div>
+      <div class="card"><h3>🎓 Ausbildung</h3><p class="muted">Explore different professions before choosing a field.</p><a href="https://www.arbeitsagentur.de/" target="_blank" rel="noopener">Career information ↗</a></div>
+      <div class="card"><h3>🤖 AI & automation</h3><p class="muted">AI tools, agents, workflows and practical projects.</p><a href="https://academy.n8n.io/" target="_blank" rel="noopener">n8n Academy ↗</a></div>
+      <div class="card"><h3>🏡 Airbnb & real estate</h3><p class="muted">Hosting, operations, market research and financial models.</p><a href="https://www.airbnb.com/resources/hosting-homes" target="_blank" rel="noopener">Airbnb resources ↗</a></div>
+      <div class="card"><h3>🛍️ Digital products</h3><p class="muted">Learn to create, package and sell useful digital products.</p><a href="https://www.canva.com/designschool/" target="_blank" rel="noopener">Canva Design School ↗</a></div>
+      <div class="card"><h3>💻 Side income</h3><p class="muted">Freelancing, templates and small experiments.</p></div>
+    </div>
+    <div class="section-title"><h2>My learning control room</h2><span>Learn with direction, not pressure ♡</span></div>
+    <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="card blush-card"><h3>🌱 Focus now</h3><p class="muted">Only 1–2 main subjects. These get your attention first.</p><strong id="focusCount">0 courses</strong></div>
+      <div class="card butter-card"><h3>🌼 Up next</h3><p class="muted">Interesting things you want to study after your current focus.</p><strong id="nextCount">0 courses</strong></div>
+      <div class="card"><h3>🌙 Later list</h3><p class="muted">Save ideas here so you don't have to keep them in your head.</p><strong id="laterCount">0 courses</strong></div>
+    </div>
+    <div class="section-title"><h2>Courses & learning paths</h2><span>Save courses from any platform</span></div>
+    <div class="card">
+      <div class="field"><label>Course or learning path</label><input id="courseName" placeholder="e.g. Introduction to Digital Marketing"></div>
+      <div class="row"><div class="field" style="flex:1"><label>Subject</label><select id="courseCategory"><option>Marketing</option><option>Business</option><option>Airbnb & real estate</option><option>AI & automation</option><option>E-commerce</option><option>German</option><option>Finance</option><option>Career / Ausbildung</option><option>Other</option></select></div><div class="field" style="flex:1"><label>Priority lane</label><select id="courseLane"><option value="now">Focus now</option><option value="next">Up next</option><option value="later" selected>Later</option></select></div></div>
+      <div class="row"><div class="field" style="flex:1"><label>Platform (optional)</label><input id="coursePlatform" placeholder="Coursera, YouTube, etc."></div><div class="field" style="flex:1"><label>Course link (optional)</label><input id="courseLink" placeholder="https://..."></div></div>
+      <div class="field"><label>What do you want to learn from it? (optional)</label><textarea id="courseNotes" placeholder="A short note about why this course matters..."></textarea></div>
+      <button class="btn yellow" onclick="addCourse()">+ Save course</button>
+    </div>
+    <div class="section-title"><h2>My saved courses</h2><span>Move them between lanes as your priorities change</span></div>
+    <div class="two"><div class="card"><h3>🌱 Focus now</h3><div class="list" id="coursesNow"></div></div><div class="card"><h3>🌼 Up next</h3><div class="list" id="coursesNext"></div><h3 style="margin-top:18px">🌙 Later</h3><div class="list" id="coursesLater"></div></div></div>
+    <div class="section-title"><h2>Things I want to understand</h2><span>Build your own knowledge library</span></div>
+    <div class="card"><div class="field"><label>Topic or question</label><input id="knowledgeName" placeholder="e.g. How does Airbnb rental arbitrage work?"></div><div class="row"><div class="field" style="flex:1"><label>Subject</label><select id="knowledgeCategory"><option>Marketing</option><option>Business</option><option>Airbnb & real estate</option><option>AI & automation</option><option>E-commerce</option><option>Finance</option><option>German</option><option>Other</option></select></div><div class="field" style="flex:1"><label>When?</label><select id="knowledgeLane"><option value="now">Explore now</option><option value="next">Explore next</option><option value="later" selected>Save for later</option></select></div></div><button class="btn pink" onclick="addKnowledge()">+ Save topic</button><div class="list" id="knowledgeList" style="margin-top:12px"></div></div>
+    <div class="section-title"><h2>Small next step</h2></div>
+    <div class="card"><div class="row"><input id="learnInput" placeholder="e.g. Complete German A1 mock exam"><button class="btn yellow" onclick="addLearning()">Add task</button></div><div class="list" id="learnList" style="margin-top:12px"></div></div>
+  </section>
+
+  <section class="page" id="journal">
+    <div class="hero"><div><div class="eyebrow" style="color:#f8e6a0">A MOMENT FOR YOU</div><h2>Let it out, write it down.</h2><p>A private space for thoughts, reflections and little wins.</p></div><div class="hero-mark">☼</div></div>
+    <div class="quran-journal" aria-label="Quran verse from Surah Ar-Rahman">
+      <p class="arabic" lang="ar" dir="rtl">فبأي آلاء ربكما تكذبان</p>
+      <div class="reference">Surah Ar-Rahman · 55:13 · A moment to notice life's blessings</div>
+    </div>
+    <div class="section-title"><h2>Today's journal</h2><span>Saved on this device</span></div>
+    <div class="card"><div class="field"><label>How are you feeling?</label><select id="mood"><option>😊 Good</option><option>🌸 Calm</option><option>😐 Okay</option><option>😔 Low</option><option>⚡ Energized</option><option>😵 Overwhelmed</option></select></div><div class="field"><label>What's on your mind?</label><textarea id="journalText" placeholder="Write a little about your day..."></textarea></div><button class="btn" onclick="saveJournal()">Save entry</button><div class="muted" id="journalStatus" style="margin-top:8px"></div></div>
+  </section>
+  <footer>Bloom Life · A little progress, every day. <br>Prototype: entries are stored locally in this browser. Export or back up important data.</footer>
+</main>
+</div>
+<div class="mobilebar" id="mobilebar">
+  <button class="active" data-page="home"><b>⌂</b>Home</button><button data-page="habits"><b>✿</b>Habits</button><button data-page="finance"><b>＄</b>Money</button><button data-page="meals"><b>♡</b>Meals</button><button data-page="wishlist"><b>☆</b>Wishlist</button><button data-page="learning"><b>✎</b>Learn</button>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const localNow=new Date();const today=`${localNow.getFullYear()}-${String(localNow.getMonth()+1).padStart(2,'0')}-${String(localNow.getDate()).padStart(2,'0')}`;
+$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+$('txDate').value=today;
+const defaults={habits:['Drink water','Study German','Move my body','Complete one important task','Plan tomorrow'],water:0,waterGoal:8,steps:0,moves:[],sleep:'',transactions:[],budget:0,subscriptions:[],meals:[],groceries:[],wishlist:[],learning:[],courses:[],knowledge:[],journal:{}};
+let stored={};try{stored=JSON.parse(localStorage.getItem('bloomLifeData')||'{}')||{}}catch(e){stored={}}let data={...defaults,...stored};['moves','transactions','subscriptions','meals','groceries','wishlist','learning','courses','knowledge'].forEach(k=>{if(!Array.isArray(data[k]))data[k]=[]});if(!data.journal||typeof data.journal!=='object')data.journal={};
+function save(){localStorage.setItem('bloomLifeData',JSON.stringify(data));render()}
+function dayKey(){return today}
+function getChecks(){return data.checks?.[dayKey()]||[]}
+function toggleHabit(i){let c=getChecks();c.includes(i)?c=c.filter(x=>x!==i):c.push(i);data.checks={...(data.checks||{}),[dayKey()]:c};save()}
+function habitHTML(target){$(target).innerHTML=data.habits.map((h,i)=>`<label class="habit"><input type="checkbox" ${getChecks().includes(i)?'checked':''} onchange="toggleHabit(${i})"> ${h}</label>`).join('')}
+function addWater(){data.water=(data.water||0)+1;save()}function resetWater(){data.water=0;save()}function setWaterGoal(){data.waterGoal=Math.max(1,Number($('waterGoal').value)||8);save()}
+function saveSteps(){data.steps=Math.max(0,Number($('stepsInput').value)||0);save()}function saveStepsFromPage(){data.steps=Math.max(0,Number($('stepsPage').value)||0);save()}
+function addMove(){data.moves.push({type:$('moveType').value,date:today});save()}
+function saveSleep(){data.sleep=$('sleepInput').value;save()}
+function addTransaction(){let amount=Number($('txAmount').value);if(!amount||amount<0)return alert('Enter an amount first.');data.transactions.unshift({id:Date.now(),type:$('txType').value,amount,currency:$('txCurrency').value,note:$('txNote').value||'Transaction',date:$('txDate').value||today});$('txAmount').value='';$('txNote').value='';save()}
+function del(arr,id){data[arr]=data[arr].filter(x=>x.id!==id);save()}
+function addSubscription(){let v=$('subInput').value.trim();if(!v)return;data.subscriptions.push({id:Date.now(),name:v});$('subInput').value='';save()}
+function addMeal(){let name=$('mealName').value.trim();if(!name)return;data.meals.push({id:Date.now(),day:$('mealDay').value,type:$('mealType').value,name});$('mealName').value='';save()}
+function addGrocery(){let name=$('groceryInput').value.trim();if(!name)return;data.groceries.push({id:Date.now(),name,done:false});$('groceryInput').value='';save()}
+function addWish(){let name=$('wishName').value.trim();if(!name)return;let f=$('wishPhoto').files[0];let add=photo=>{data.wishlist.push({id:Date.now(),name,price:$('wishPrice').value,currency:$('wishCurrency').value,link:$('wishLink').value,priority:$('wishPriority').value,photo});$('wishName').value='';$('wishPrice').value='';$('wishLink').value='';$('wishPhoto').value='';save()};if(f){let r=new FileReader();r.onload=()=>add(r.result);r.readAsDataURL(f)}else add('')}
+function addLearning(){let name=$('learnInput').value.trim();if(!name)return;data.learning.push({id:Date.now(),name});$('learnInput').value='';save()}
+function addCourse(){let name=$('courseName').value.trim();if(!name)return;let link=$('courseLink').value.trim();if(link&&!/^https?:\/\//i.test(link))link='https://'+link;data.courses.push({id:Date.now(),name,category:$('courseCategory').value,lane:$('courseLane').value,platform:$('coursePlatform').value.trim(),link,notes:$('courseNotes').value.trim()});$('courseName').value='';$('coursePlatform').value='';$('courseLink').value='';$('courseNotes').value='';save()}
+function addKnowledge(){let name=$('knowledgeName').value.trim();if(!name)return;data.knowledge.push({id:Date.now(),name,category:$('knowledgeCategory').value,lane:$('knowledgeLane').value});$('knowledgeName').value='';save()}
+function moveCourse(id,lane){let c=data.courses.find(x=>x.id===id);if(c)c.lane=lane;save()}
+function saveJournal(){data.journal[today]={mood:$('mood').value,text:$('journalText').value};$('journalStatus').textContent='Saved for today ✓';save()}
+
+const rotatingAyat=[
+ {ar:'إِنَّ مَعَ الْعُسْرِ يُسْرًا',meaning:'Indeed, with hardship comes ease.',ref:'Surah Ash-Sharh · 94:6'},
+ {ar:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',meaning:'Surely, in the remembrance of Allah do hearts find comfort.',ref:"Surah Ar-Ra\'d · 13:28"},
+ {ar:'وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ',meaning:'Whoever puts their trust in Allah, He is sufficient for them.',ref:'Surah At-Talaq · 65:3'},
+ {ar:'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',meaning:'Allah does not burden a soul beyond what it can bear.',ref:'Surah Al-Baqarah · 2:286'},
+ {ar:'فَاذْكُرُونِي أَذْكُرْكُمْ',meaning:'Remember Me; I will remember you.',ref:'Surah Al-Baqarah · 2:152'},
+ {ar:'وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ',meaning:'And He is with you wherever you are.',ref:'Surah Al-Hadid · 57:4'}
+];
+function showRotatingAyah(){let last=-1;try{last=Number(sessionStorage.getItem('bloomLastAyah')??-1)}catch(e){}let choices=rotatingAyat.map((_,i)=>i).filter(i=>i!==last);let index=choices[Math.floor(Math.random()*choices.length)];let ayah=rotatingAyat[index];$('rotatingAyah').textContent=ayah.ar;$('rotatingMeaning').textContent='“'+ayah.meaning+'”';$('rotatingReference').textContent=ayah.ref;try{sessionStorage.setItem('bloomLastAyah',String(index))}catch(e){}}
+
+function render(){
+ $('homeWater').textContent=`${data.water||0} / ${data.waterGoal||8}`;$('waterLabel').textContent=`${data.water||0} glasses today`;$('waterBig').textContent=`${data.water||0} / ${data.waterGoal||8}`;$('waterGoal').value=data.waterGoal||8;$('waterProgress').style.width=Math.min(100,(data.water||0)/(data.waterGoal||8)*100)+'%';
+ $('homeSteps').textContent=(data.steps||0).toLocaleString();$('stepsPage').value=data.steps||'';$('stepsInput').value=data.steps||'';$('homeMove').textContent=data.moves.filter(x=>x.date===today).length;$('moveLabel').textContent=data.moves.filter(x=>x.date===today).map(x=>x.type).join(', ')||'No activity logged yet';$('sleepInput').value=data.sleep||'';$('sleepLabel').textContent=data.sleep?data.sleep+' hours logged':'No sleep logged today.';
+ habitHTML('homeHabits');habitHTML('habitList');let done=getChecks().length,total=data.habits.length,pct=total?done/total*100:0;$('habitCount').textContent=done+' / '+total+' completed';$('homeProgress').style.width=pct+'%';$('habitProgress').style.width=pct+'%';$('habitSummary').textContent=done+' of '+total+' habits completed today.';
+ const tx=data.transactions;$('txList').innerHTML=tx.length?tx.map(t=>`<div class="entry"><span><strong>${esc(t.note)}</strong><br><span class="muted">${t.date} · ${t.type}</span></span><span>${t.amount.toLocaleString()} ${t.currency} <button onclick="del('transactions',${t.id})">×</button></span></div>`).join(''):'<div class="muted">No transactions yet. Add your first one above.</div>';
+ let spent=tx.filter(t=>t.type==='Expense'&&t.currency==='MAD'&&t.date.slice(0,7)===today.slice(0,7)).reduce((s,t)=>s+t.amount,0);$('homeSpend').textContent=spent.toLocaleString()+' MAD';let b=Number(data.budget)||0;$('budgetInput').value=b||'';$('budgetLabel').textContent=b?`${spent.toLocaleString()} / ${b.toLocaleString()} MAD used this month`:'Set a monthly budget to see your progress.';$('budgetProgress').style.width=b?Math.min(100,spent/b*100)+'%':'0%';$('overviewBudget').textContent=b?`${spent.toLocaleString()} / ${b.toLocaleString()} MAD`:'No budget set';$('overviewMoneyNote').textContent=b?(spent<=b?`${Math.max(0,b-spent).toLocaleString()} MAD left in your budget.`:'You are over your monthly budget.'):'Add a monthly budget to see your spending.';$('overviewBudgetProgress').style.width=b?Math.min(100,spent/b*100)+'%':'0%';
+ $('subList').innerHTML=data.subscriptions.map(x=>`<div class="entry">${esc(x.name)} <button onclick="del('subscriptions',${x.id})">×</button></div>`).join('')||'<span class="muted">No subscriptions added.</span>';
+ $('mealList').innerHTML=data.meals.map(x=>`<div class="entry"><span><strong>${esc(x.day)} · ${esc(x.type)}</strong><br>${esc(x.name)}</span><button onclick="del('meals',${x.id})">×</button></div>`).join('')||'<span class="muted">Your meal plan will appear here.</span>';
+ $('groceryList').innerHTML=data.groceries.map(x=>`<label class="entry"><span><input type="checkbox" ${x.done?'checked':''} onchange="toggleGrocery(${x.id})"> ${esc(x.name)}</span><button onclick="del('groceries',${x.id})">×</button></label>`).join('')||'<span class="muted">Your grocery list is empty.</span>';
+ $('wishList').innerHTML=data.wishlist.map(x=>`<div class="entry">${x.photo?`<img src="${x.photo}" style="width:46px;height:46px;object-fit:cover;border-radius:8px">`:''}<span style="flex:1"><strong>${esc(x.name)}</strong><br><span class="muted">${esc(x.priority)} priority · ${esc(x.price||'—')} ${x.currency}</span>${x.link?`<br><a href="${esc(x.link)}" target="_blank" rel="noopener">Open product ↗</a>`:''}</span><button onclick="del('wishlist',${x.id})">×</button></div>`).join('')||'<span class="muted">Save products you would like to buy.</span>';
+ $('learnList').innerHTML=data.learning.map(x=>`<div class="entry">${esc(x.name)} <button onclick="del('learning',${x.id})">×</button></div>`).join('')||'<span class="muted">Add your next learning task.</span>';
+ const laneHTML=(lane)=>data.courses.filter(c=>c.lane===lane).map(c=>`<div class="entry" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(c.name)}</strong><button onclick="del('courses',${c.id})">×</button></div><div class="muted">${esc(c.category)}${c.platform?' · '+esc(c.platform):''}</div>${c.notes?`<p class="muted">${esc(c.notes)}</p>`:''}${c.link?`<a href="${esc(c.link)}" target="_blank" rel="noopener">Open course ↗</a>`:''}<div class="row" style="margin-top:8px"><select aria-label="Move course" onchange="moveCourse(${c.id},this.value)"><option value="now" ${lane==='now'?'selected':''}>Focus now</option><option value="next" ${lane==='next'?'selected':''}>Up next</option><option value="later" ${lane==='later'?'selected':''}>Later</option></select></div></div>`).join('')||'<span class="muted">Nothing here yet.</span>';
+ $('coursesNow').innerHTML=laneHTML('now');$('coursesNext').innerHTML=laneHTML('next');$('coursesLater').innerHTML=laneHTML('later');$('focusCount').textContent=data.courses.filter(c=>c.lane==='now').length+' courses';$('nextCount').textContent=data.courses.filter(c=>c.lane==='next').length+' courses';$('laterCount').textContent=data.courses.filter(c=>c.lane==='later').length+' courses';
+ $('knowledgeList').innerHTML=data.knowledge.map(k=>`<div class="entry"><span><strong>${esc(k.name)}</strong><br><span class="muted">${esc(k.category)} · ${k.lane==='now'?'Explore now':k.lane==='next'?'Explore next':'Save for later'}</span></span><button onclick="del('knowledge',${k.id})">×</button></div>`).join('')||'<span class="muted">Your questions and ideas will collect here.</span>'; 
+ let j=data.journal[today];if(j){$('mood').value=j.mood;$('journalText').value=j.text}
+ const weekday=new Date().toLocaleDateString('en-US',{weekday:'long'});const todaysMeals=data.meals.filter(m=>m.day===weekday);$('overviewMeals').textContent=todaysMeals.length?`${todaysMeals.length} meal${todaysMeals.length===1?'':'s'} planned`:'Nothing planned yet';$('overviewMealNote').textContent=todaysMeals.length? todaysMeals.slice(0,2).map(m=>m.type+': '+m.name).join(' · '):'A little planning goes a long way.';$('overviewWishlist').textContent=`${data.wishlist.length} saved thing${data.wishlist.length===1?'':'s'}`;$('overviewWishNote').textContent=data.wishlist.length?(data.wishlist[0].name+' is on your list.'):'Keep your lovely finds in one place.';$('overviewLearning').textContent=data.learning.length?data.learning[0].name:'Your next little step';$('overviewLearningNote').textContent=data.learning.length?`${data.learning.length} learning task${data.learning.length===1?'':'s'} on your list.`:'Keep moving toward future you.';$('overviewJournal').textContent=j&&j.text?j.text.slice(0,78)+(j.text.length>78?'…':''):'Your journal is waiting for you.';$('overviewJournalNote').textContent=j?'A little snapshot of today, saved.':'Save a thought or a little win from today.';$('overviewSubs').textContent=data.subscriptions.length;$('overviewGroceries').textContent=data.groceries.filter(g=>!g.done).length;$('overviewTasks').textContent=data.learning.length;
+}
+function toggleGrocery(id){let x=data.groceries.find(x=>x.id===id);if(x)x.done=!x.done;save()}
+function saveBudget(){data.budget=Math.max(0,Number($('budgetInput').value)||0);save()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));let titles={home:'Your overview',habits:'Daily habits',finance:'Money & budgets',meals:'Meal planning',wishlist:'Your wishlist',learning:'Knowledge hub',journal:'Your journal'};$('pageTitle').textContent=titles[id]||'Bloom Life';window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',event=>{const button=event.target.closest('[data-page]');if(button){event.preventDefault();showPage(button.dataset.page)}});
+window.showPage=showPage;window.addWater=addWater;window.resetWater=resetWater;window.setWaterGoal=setWaterGoal;window.saveSteps=saveSteps;window.saveStepsFromPage=saveStepsFromPage;window.addMove=addMove;window.saveSleep=saveSleep;window.addTransaction=addTransaction;window.addSubscription=addSubscription;window.addMeal=addMeal;window.addGrocery=addGrocery;window.addWish=addWish;window.addLearning=addLearning;window.addCourse=addCourse;window.addKnowledge=addKnowledge;window.moveCourse=moveCourse;window.saveJournal=saveJournal;window.saveBudget=saveBudget;window.toggleGrocery=toggleGrocery;window.toggleHabit=toggleHabit;window.del=del;
+showRotatingAyah();
+render();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {})); }
+</script>
+</body></html>
