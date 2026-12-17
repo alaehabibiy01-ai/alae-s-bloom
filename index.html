@@ -74,6 +74,97 @@ footer{text-align:center;color:#9aa1ae;font-size:11px;padding:30px 0 0}
 .ayah-reference{font-size:10px;color:#9a7880;letter-spacing:.6px;margin-top:7px}
 @media(max-width:520px){.ayah-card{padding:15px}.ayah-top{font-size:8px}.ayah-translation{font-size:13px}}
 
+
+/* Bloom Life v7 — a more balanced navy, butter and blush palette */
+:root{
+  --navy:#172747; --navy2:#263b60;
+  --butter:#f7e39a; --pink:#f3bfd0;
+  --cream:#fff9ed; --paper:#fffdf8;
+  --ink:#28334a; --muted:#77788a; --line:#eee3d8;
+  --shadow:0 10px 28px rgba(23,39,71,.075);
+}
+body{background:var(--cream)}
+/* Keep navy as the anchor, and let the supporting colors show throughout. */
+.sidebar{background:var(--navy)}
+.hero{background:linear-gradient(112deg,#172747 0%,#263b60 100%)}
+.date-pill,.card{background:#fffdf9}
+.card:nth-of-type(3n+1){border-color:#f1d9e2}
+.metric:nth-child(4n+1){background:#fff0f4}
+.metric:nth-child(4n+2){background:#fff8df}
+.metric:nth-child(4n+3){background:#fffdf8}
+.metric:nth-child(4n){background:#f5f7fc}
+.blush-card{background:#fff0f4!important;border-color:#f2d5df!important}
+.butter-card{background:#fff7dc!important;border-color:#f0e2b6!important}
+.lavender-card{background:#fffdf8!important;border-color:#eee3d8!important}
+.cream-card{background:#fffaf0!important}
+.progress{background:#f5e9dc}
+.progress i{background:linear-gradient(90deg,#f0b8cb,#f2d77e)}
+button.primary,.primary-btn,.save-btn{background:var(--navy)}
+.nav button.active,.nav button:hover{background:#f6c8d5;color:var(--navy)}
+.text-link{color:#263b60}
+.section-title h2{color:var(--navy)}
+.welcome-row{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(245px,.85fr);gap:14px;align-items:stretch;margin-bottom:13px}
+.welcome-row .welcome-hero{height:100%;min-height:205px}
+.welcome-row .quran-reminder{margin:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 17px;background:linear-gradient(145deg,#fff2f5,#fff8df);border:1px solid #f0dce1;border-radius:24px;text-align:center;box-shadow:var(--shadow)}
+.quran-reminder .ornament{font-size:9px;letter-spacing:1px;color:#a16f82;font-weight:800}
+.quran-reminder .arabic{font-family:"Noto Naskh Arabic","Amiri","Geeza Pro",serif;color:var(--navy);font-size:clamp(21px,2vw,27px);line-height:1.9;margin:0}
+.quran-reminder .reference{font-size:10px;color:#987887;letter-spacing:.5px}
+.ayah-card{margin:0 0 18px;background:linear-gradient(120deg,#fff9e8,#fff0f4);border-color:#f0e2d7;box-shadow:0 6px 20px rgba(23,39,71,.045)}
+@media(max-width:760px){
+ .welcome-row{grid-template-columns:1fr;gap:11px}
+ .welcome-row .welcome-hero{min-height:190px}
+ .welcome-row .quran-reminder{min-height:135px;padding:15px}
+}
+
+
+
+/* Bloom Life v8 — bring butter yellow + baby pink forward throughout the app */
+:root{
+ --pink:#f5b9cc; --butter:#f7df82; --blush:#ffe8ee; --butter-soft:#fff2bf;
+ --cream:#fff8f4; --paper:#fffdfb; --line:#f0e1e2;
+}
+body{background:linear-gradient(135deg,#fff8f4 0%,#fffaf0 48%,#fff4f7 100%)}
+.top h1{color:#172747}
+.date-pill{background:#fff0f4;border-color:#f4d7e0;color:#805b6a}
+/* More color on the homepage at first glance */
+.welcome-row .quran-reminder{background:linear-gradient(135deg,#ffe5ed 0%,#fff0b8 100%);border-color:#f2cbd7}
+.welcome-row .quran-reminder .ornament{color:#c77f99}
+.ayah-card{background:linear-gradient(110deg,#fff0c2 0%,#ffe8ef 52%,#fffaf0 100%);border-color:#f0d5d9}
+.overview-card:nth-child(1),.overview-card:nth-child(5){background:#ffe8ef;border-color:#f3d0dc}
+.overview-card:nth-child(2),.overview-card:nth-child(6){background:#fff1bd;border-color:#f0e0a9}
+.overview-card:nth-child(3),.overview-card:nth-child(7){background:#fff0f3;border-color:#f2d7df}
+.overview-card:nth-child(4),.overview-card:nth-child(8){background:#fff6d9;border-color:#efe3b9}
+.overview-card:nth-child(9){background:#ffe8ef;border-color:#f3d0dc}
+.overview-card:nth-child(10){background:#fff1bd;border-color:#f0e0a9}
+.overview-card:nth-child(11){background:#fff0f3;border-color:#f2d7df}
+.overview-card:nth-child(12){background:#fff6d9;border-color:#efe3b9}
+/* Gentle pink/yellow accents across every section, not just the home screen */
+.page .section-title{padding-left:11px;border-left:4px solid var(--pink)}
+.page .section-title:nth-of-type(even){border-left-color:#e8c957}
+.page .card{border-color:#f0e2e0}
+.page .card:nth-of-type(3n+1){background:#fff0f3}
+.page .card:nth-of-type(3n+2){background:#fff7dc}
+.page .card:nth-of-type(3n){background:#fffdf9}
+.page .card .entry{background:rgba(255,255,255,.78);border-color:#f0e0e2}
+.page .card input:not([type=checkbox]),.page .card select,.page .card textarea{background:#fffdfd;border-color:#eedde1}
+.page .card input:focus,.page .card select:focus,.page .card textarea:focus{outline:2px solid #f3c2d1;outline-offset:1px}
+.btn{background:#263b60}
+.btn.yellow{background:#f7df82;color:#26334b}
+.btn.pink{background:#f5b9cc;color:#26334b}
+.btn.yellow:hover{background:#f3d66b}
+.btn.pink:hover{background:#efa8bf}
+.progress{background:#f8e6e9}
+.progress i{background:linear-gradient(90deg,#f3abc2,#f5d66f)}
+.habit input{accent-color:#d98ca8}
+.mobilebar button.active{color:#f5b9cc}
+.mobilebar{border-top:3px solid #f5b9cc}
+.nav button.active,.nav button:hover{background:linear-gradient(90deg,#f5b9cc35,#f7df8230);box-shadow:inset 3px 0 #f5b9cc}
+.hero-mark{background:#f7df82}
+.hero-stickers .sticker-flower{background:#f7df82}
+.hero-stickers .sticker-bow{background:#f5b9cc}
+.quran-journal{background:linear-gradient(110deg,#fff1c5,#ffeaf0);border-color:#f0d8dd}
+@media(max-width:900px){body{background:linear-gradient(160deg,#fff8f4,#fffaf0 52%,#fff2f6)}}
+
 </style>
 </head>
 <body>
@@ -94,11 +185,13 @@ footer{text-align:center;color:#9aa1ae;font-size:11px;padding:30px 0 0}
 <main>
   <div class="top"><div><div class="eyebrow">PERSONAL LIFE DASHBOARD</div><h1 id="pageTitle">Your overview</h1></div><div class="date-pill" id="today"></div></div>
   <section class="page active" id="home">
-    <div class="hero welcome-hero"><div class="hero-copy"><div class="eyebrow" style="color:#f8e6a0">YOUR LITTLE CORNER OF THE WORLD <span class="sparkle">✦</span></div><h2>Hello, Alae <span class="hello-heart">♡</span></h2><p>Your space to grow, create, and build the life you dream of.</p><div class="hero-tags"><span>✿ one day at a time</span><span>♡ little steps count</span></div></div><div class="hero-stickers"><span class="sticker sticker-flower">✿</span><span class="sticker sticker-star">✧</span><span class="sticker sticker-bow">୨୧</span><span class="sticker sticker-heart">♡</span></div></div>
-    <div class="quran-reminder" aria-label="Quran verse from Surah Ar-Rahman">
-      <div class="ornament">✧ &nbsp; A gentle reminder of gratitude &nbsp; ✧</div>
-      <p class="arabic" lang="ar" dir="rtl">فبأي آلاء ربكما تكذبان</p>
-      <div class="reference">Surah Ar-Rahman · 55:13</div>
+    <div class="welcome-row">
+      <div class="hero welcome-hero"><div class="hero-copy"><div class="eyebrow" style="color:#f8e6a0">YOUR LITTLE CORNER OF THE WORLD <span class="sparkle">✦</span></div><h2>Hello, Alae <span class="hello-heart">♡</span></h2><p>Your space to grow, create, and build the life you dream of.</p><div class="hero-tags"><span>✿ one day at a time</span><span>♡ little steps count</span></div></div><div class="hero-stickers"><span class="sticker sticker-flower">✿</span><span class="sticker sticker-star">✧</span><span class="sticker sticker-bow">୨୧</span><span class="sticker sticker-heart">♡</span></div></div>
+      <div class="quran-reminder" aria-label="Your favourite Quran verse from Surah Ar-Rahman">
+        <div class="ornament">♡ &nbsp; YOUR FAVOURITE AYAH &nbsp; ✧</div>
+        <p class="arabic" lang="ar" dir="rtl">فبأي آلاء ربكما تكذبان</p>
+        <div class="reference">Surah Ar-Rahman · 55:13</div>
+      </div>
     </div>
     <div class="ayah-card" aria-live="polite" aria-label="A Quran verse that changes when you open Bloom Life">
       <div class="ayah-top"><span>✧ &nbsp; AYAH TO REFLECT ON</span><span class="ayah-change">A fresh reminder each visit</span></div>
